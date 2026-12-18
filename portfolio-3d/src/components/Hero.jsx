@@ -1,14 +1,18 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import LiquidGlass from 'liquid-glass-react'
 import HeroScene from '../scene/HeroScene'
 import { profile } from '../data/portfolio'
 import { asset } from '../lib/assets'
+import { useThemeState } from '../lib/theme'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero({ ready, onNavigate }) {
   const ref = useRef(null)
+  const { theme } = useThemeState()
+  const overLight = theme === 'light'
 
   // Intro choreography, fired once the preloader curtain lifts.
   useEffect(() => {
@@ -81,16 +85,48 @@ export default function Hero({ ready, onNavigate }) {
           <div className="hero__cta">
             <a
               href="#projects"
-              className="btn btn--primary"
+              className="hero__cta-link"
               onClick={(event) => {
                 event.preventDefault()
                 onNavigate('#projects')
               }}
             >
-              Explore my work <span aria-hidden="true">↓</span>
+              <LiquidGlass
+                displacementScale={58}
+                blurAmount={0.08}
+                saturation={170}
+                aberrationIntensity={1.8}
+                elasticity={0.28}
+                cornerRadius={999}
+                padding="14px 26px"
+                overLight={overLight}
+              >
+                <span className="hero__cta-text">
+                  Explore my work <span aria-hidden="true">↓</span>
+                </span>
+              </LiquidGlass>
             </a>
-            <a className="btn btn--ghost" href={asset('Sovan_Pradhan_Resume.pdf')} target="_blank" rel="noreferrer">
-              Download résumé <span aria-hidden="true">↗</span>
+
+            <a
+              className="hero__cta-link"
+              href={asset('Sovan_Pradhan_Resume.pdf')}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <LiquidGlass
+                displacementScale={50}
+                blurAmount={0.07}
+                saturation={160}
+                aberrationIntensity={1.5}
+                elasticity={0.22}
+                cornerRadius={999}
+                padding="14px 22px"
+                overLight={overLight}
+              >
+                <span className="hero__cta-text">
+                  Download résumé <span aria-hidden="true">↗</span>
+                </span>
+              </LiquidGlass>
             </a>
           </div>
         </div>

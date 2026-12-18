@@ -2,34 +2,27 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import noise from '../shaders/noise.glsl?raw'
-import planeVert from '../shaders/plane.vert.glsl?raw'
-import planeFrag from '../shaders/plane.frag.glsl?raw'
+import gridVert from '../shaders/grid.vert.glsl?raw'
+import gridFrag from '../shaders/grid.frag.glsl?raw'
 import { pointerState } from '../lib/pointer'
+import { useTheme, scenePalette } from '../lib/theme'
 
-const srgb = (hex) => new THREE.Color(hex).convertLinearToSRGB()
-
-export default function GradientPlane({
-  scale = [16, 9],
-  intensity = 1,
-  soft = false,
-  colorA = '#050614',
-  colorB = '#1257ff',
-  colorC = '#ff2fd0',
-  ...props
-}) {
+export default function GridBackdrop({ scale = [16, 9], opacity = 0.55, color, ...props }) {
+  const theme = useTheme()
+  const palette = scenePalette[theme]
   const smooth = useRef({ x: 0, y: 0 })
+
+  // the grid reads much heavier on a light page - scale it back there
+  const finalOpacity = opacity * (theme === 'dark' ? 1 : 0.5)
 
   const uniforms = useMemo(
     () => ({
       uTime: { value: Math.random() * 20 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uIntensity: { value: intensity },
-      uSoft: { value: soft ? 1 : 0 },
-      uColorA: { value: srgb(colorA) },
-      uColorB: { value: srgb(colorB) },
-      uColorC: { value: srgb(colorC) },
+      uColor: { value: new THREE.Color(color ?? palette.grid).convertLinearToSRGB() },
+      uOpacity: { value: finalOpacity },
     }),
-    [intensity, soft, colorA, colorB, colorC],
+    [color, palette.grid, finalOpacity],
   )
 
   useFrame((state, delta) => {
@@ -43,8 +36,8 @@ export default function GradientPlane({
     <mesh {...props}>
       <planeGeometry args={scale} />
       <shaderMaterial
-        vertexShader={planeVert}
-        fragmentShader={[noise, planeFrag].join('\n')}
+        vertexShader={gridVert}
+        fragmentShader={[noise, gridFrag].join('\n')}
         uniforms={uniforms}
         transparent
         depthWrite={false}

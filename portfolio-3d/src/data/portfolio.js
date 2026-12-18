@@ -112,7 +112,7 @@ export const personalProjects = [
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Python', 'MediaPipe', 'Google OAuth'],
     github: 'https://github.com/SovanPradhan-dev/SmartHire',
     accent: '#007aff',
-    accentB: '#7b5cff',
+    accentB: '#0057c7',
   },
   {
     name: 'RideTogether',
@@ -125,8 +125,8 @@ export const personalProjects = [
     ],
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     github: 'https://github.com/SovanPradhan-dev/IAMARIDER',
-    accent: '#af52de',
-    accentB: '#7b5cff',
+    accent: '#007aff',
+    accentB: '#0057c7',
   },
 ]
 

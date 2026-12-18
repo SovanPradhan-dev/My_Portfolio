@@ -1,4 +1,4 @@
-// Fullscreen-ish background plane - vertex stage.
+// Tech grid backdrop - vertex stage.
 
 varying vec2 vUv;
 
