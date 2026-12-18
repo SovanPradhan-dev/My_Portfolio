@@ -2,11 +2,30 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { navLinks, profile } from '../data/portfolio'
 import { asset } from '../lib/assets'
+import { useThemeState } from '../lib/theme'
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </svg>
+  )
+}
 
 export default function Navbar({ onNavigate, ready, stopScroll, startScroll }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const wasOpen = useRef(false)
+  const { theme, toggle } = useThemeState()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -49,9 +68,8 @@ export default function Navbar({ onNavigate, ready, stopScroll, startScroll }) {
     <>
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
         <a href="#top" className="nav__logo" onClick={(event) => go(event, '#top')} aria-label="Sovan Pradhan - home">
-          <span className="nav__logo-mark">S</span>
           <span className="nav__logo-text">
-            Sovan<em>.</em>
+            Sovan Pradhan<em>.</em>
           </span>
         </a>
 
@@ -65,6 +83,17 @@ export default function Navbar({ onNavigate, ready, stopScroll, startScroll }) {
         </nav>
 
         <div className="nav__actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggle}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-pressed={theme === 'dark'}
+          >
+            <span className="theme-toggle__thumb">
+              {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+            </span>
+          </button>
           <a
             className="btn btn--ghost btn--small nav__resume"
             href={asset('Sovan_Pradhan_Resume.pdf')}

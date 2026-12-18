@@ -6,6 +6,7 @@ uniform vec3 uColorA;
 uniform vec3 uColorB;
 uniform vec3 uColorC;
 uniform float uIntensity;
+uniform float uSoft;
 
 varying vec2 vUv;
 
@@ -33,13 +34,17 @@ void main() {
 
   vec3 col = mix(uColorA, uColorB, smoothstep(-0.6, 0.9, band));
   col = mix(col, uColorC, smoothstep(0.1, 0.8, band2) * 0.55);
-  col *= 0.35 + 0.65 * smoothstep(-0.2, 1.0, band);
+
+  // dark theme: deep nebula shading · light theme: airy pastel haze
+  float shadeDark = 0.35 + 0.65 * smoothstep(-0.2, 1.0, band);
+  float shadeSoft = 0.74 + 0.26 * smoothstep(-0.8, 0.9, band);
+  col *= mix(shadeDark, shadeSoft, uSoft);
 
   // glow under the pointer
-  col += uColorB * exp(-d * 6.0) * 0.5;
+  col += uColorB * exp(-d * 6.0) * mix(0.5, 0.18, uSoft);
 
   // fade out to the page background
-  float alpha = smoothstep(1.25, 0.15, length(vUv - 0.5));
+  float alpha = smoothstep(1.25, 0.15, length(vUv - 0.5)) * mix(0.9, 0.8, uSoft);
 
-  gl_FragColor = vec4(col, alpha * 0.9);
+  gl_FragColor = vec4(col, alpha);
 }

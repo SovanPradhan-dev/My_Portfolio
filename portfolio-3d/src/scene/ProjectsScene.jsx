@@ -4,19 +4,24 @@ import TechCore from './TechCore'
 import PointsField from './PointsField'
 import GradientPlane from './GradientPlane'
 import FloatGroup from './FloatGroup'
+import { useTheme, scenePalette } from '../lib/theme'
 
 export default function ProjectsScene() {
   const isMobile = useMemo(() => window.innerWidth < 768, [])
+  const theme = useTheme()
+  const palette = scenePalette[theme]
+  const dark = theme === 'dark'
 
   return (
     <SceneCanvas className="projects__canvas" dpr={[1, 1.5]}>
       <GradientPlane
         position={[0, 0, -3.5]}
         scale={[16, 9]}
-        intensity={0.7}
-        colorA="#050614"
-        colorB="#3b1dff"
-        colorC="#ff2fd0"
+        intensity={dark ? 0.7 : 0.6}
+        soft={!dark}
+        colorA={palette.planeA}
+        colorB={palette.planeB}
+        colorC={palette.planeC}
       />
 
       <FloatGroup speed={1.4} rotationIntensity={0.9} floatIntensity={1}>
@@ -26,8 +31,8 @@ export default function ProjectsScene() {
           count={isMobile ? 50 : 80}
           threshold={0.7}
           spin={0.09}
-          nodeColor="#ff3ec8"
-          ringColor="#22e6ff"
+          nodeColor={dark ? '#ff3ec8' : '#ff2d55'}
+          ringColor={palette.ring2}
         />
       </FloatGroup>
 
@@ -38,8 +43,8 @@ export default function ProjectsScene() {
           count={40}
           threshold={0.8}
           spin={-0.12}
-          nodeColor="#7b5cff"
-          ringColor="#ff3ec8"
+          nodeColor={palette.ring}
+          ringColor={dark ? '#ff3ec8' : '#af52de'}
         />
       </FloatGroup>
 
@@ -47,8 +52,8 @@ export default function ProjectsScene() {
         count={isMobile ? 160 : 320}
         shape="cloud"
         spread={[10, 5.5, 3]}
-        colorA="#ff3ec8"
-        colorB="#7b5cff"
+        colorA={palette.particleA}
+        colorB={palette.particleB}
       />
     </SceneCanvas>
   )

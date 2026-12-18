@@ -11,6 +11,7 @@ const srgb = (hex) => new THREE.Color(hex).convertLinearToSRGB()
 export default function GradientPlane({
   scale = [16, 9],
   intensity = 1,
+  soft = false,
   colorA = '#050614',
   colorB = '#1257ff',
   colorC = '#ff2fd0',
@@ -23,11 +24,12 @@ export default function GradientPlane({
       uTime: { value: Math.random() * 20 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uIntensity: { value: intensity },
+      uSoft: { value: soft ? 1 : 0 },
       uColorA: { value: srgb(colorA) },
       uColorB: { value: srgb(colorB) },
       uColorC: { value: srgb(colorC) },
     }),
-    [intensity, colorA, colorB, colorC],
+    [intensity, soft, colorA, colorB, colorC],
   )
 
   useFrame((state, delta) => {

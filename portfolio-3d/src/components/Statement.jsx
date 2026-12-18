@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useTheme } from '../lib/theme'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,9 +17,11 @@ const WORDS = TEXT.split(' ')
 export default function Statement() {
   const section = useRef(null)
   const pinned = useRef(null)
+  const theme = useTheme()
 
   useEffect(() => {
     const mm = gsap.matchMedia()
+    const lit = theme === 'dark' ? '#eef1f8' : '#0b0d12'
 
     mm.add('(min-width: 900px)', () => {
       const tl = gsap.timeline({
@@ -30,7 +33,7 @@ export default function Statement() {
           scrub: 1,
         },
       })
-      tl.to('.statement__word', { color: '#eef1f8', stagger: 0.1, ease: 'none' })
+      tl.to('.statement__word', { color: lit, stagger: 0.1, ease: 'none' })
     })
 
     mm.add('(max-width: 899px)', () => {
@@ -52,7 +55,7 @@ export default function Statement() {
     })
 
     return () => mm.revert()
-  }, [])
+  }, [theme])
 
   return (
     <section className="statement" id="statement" ref={section}>

@@ -3,8 +3,9 @@ import { useFrame } from '@react-three/fiber'
 import SceneCanvas from './SceneCanvas'
 import TechCore from './TechCore'
 import PointsField from './PointsField'
+import { useTheme, scenePalette } from '../lib/theme'
 
-function OrbitRing() {
+function OrbitRing({ color, opacity }) {
   const ring = useRef()
 
   useFrame((state, delta) => {
@@ -16,13 +17,16 @@ function OrbitRing() {
   return (
     <mesh ref={ring} rotation={[1.2, 0.2, 0]}>
       <torusGeometry args={[2.2, 0.006, 6, 200]} />
-      <meshBasicMaterial color="#22e6ff" transparent opacity={0.4} toneMapped={false} />
+      <meshBasicMaterial color={color} transparent opacity={opacity} toneMapped={false} />
     </mesh>
   )
 }
 
 export default function ContactScene() {
   const isMobile = useMemo(() => window.innerWidth < 768, [])
+  const theme = useTheme()
+  const palette = scenePalette[theme]
+  const dark = theme === 'dark'
 
   return (
     <SceneCanvas className="contact__canvas" dpr={[1, 1.5]}>
@@ -30,8 +34,8 @@ export default function ContactScene() {
         count={isMobile ? 450 : 1000}
         shape="sphere"
         radius={3.4}
-        colorA="#22e6ff"
-        colorB="#ff3ec8"
+        colorA={palette.particleB}
+        colorB={palette.particleA}
         spin={0.012}
       />
 
@@ -40,11 +44,11 @@ export default function ContactScene() {
         count={isMobile ? 55 : 90}
         threshold={0.66}
         spin={-0.06}
-        nodeColor="#ff3ec8"
-        ringColor="#22e6ff"
+        nodeColor={dark ? '#ff3ec8' : '#af52de'}
+        ringColor={palette.ring2}
       />
 
-      <OrbitRing />
+      <OrbitRing color={palette.ring2} opacity={dark ? 0.4 : 0.3} />
     </SceneCanvas>
   )
 }

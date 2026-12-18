@@ -17,6 +17,7 @@ Content is sourced from `Sovan_Pradhan_Resume_v7` and [github.com/SovanPradhan-d
   and scrubs stay perfectly in sync.
 - **Liquid glass UI** - layered blur/saturation, prismatic rims, specular edge
   highlights and a pointer-tracked sheen that bends the light across every surface.
+  Ships in a light iOS-inspired theme with a dark theme toggle (`data-theme`).
 - **Performance** - offscreen WebGL canvases pause via IntersectionObserver, geometry
   detail adapts to mobile, shader materials use minimal draw calls.
 

@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import pointsVert from '../shaders/points.vert.glsl?raw'
 import pointsFrag from '../shaders/points.frag.glsl?raw'
+import { useTheme } from '../lib/theme'
 
 const srgb = (hex) => new THREE.Color(hex).convertLinearToSRGB()
 
@@ -56,6 +57,8 @@ export default function PointsField({
 }) {
   const points = useRef()
   const dpr = useThree((state) => state.viewport.dpr)
+  const theme = useTheme()
+  const dark = theme === 'dark'
 
   const [sx, sy, sz] = spread
   const geometry = useMemo(
@@ -89,7 +92,7 @@ export default function PointsField({
         uniforms={uniforms}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending}
         toneMapped={false}
       />
     </points>
