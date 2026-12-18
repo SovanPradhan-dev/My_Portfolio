@@ -18,17 +18,17 @@ export default function Preloader({ onReveal, onDone }) {
 
     tl.to(counterObj, {
       v: 100,
-      duration: 1.25,
+      duration: 1.0,
       onUpdate: () => {
         if (counter.current) {
           counter.current.textContent = String(Math.round(counterObj.v)).padStart(3, '0')
         }
       },
     })
-    tl.to('.preloader__bar-fill', { scaleX: 1, duration: 1.25 }, 0)
-    tl.to('.preloader__inner', { yPercent: -40, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '+=0.15')
+    tl.to('.preloader__bar-fill', { scaleX: 1, duration: 1.0 }, 0)
+    tl.to('.preloader__inner', { yPercent: -40, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, '+=0.1')
     tl.call(onReveal, null, '-=0.15')
-    tl.to('.preloader__curtain', { yPercent: -100, duration: 0.8, ease: 'power4.inOut' })
+    tl.to('.preloader__curtain', { yPercent: -100, duration: 0.75, ease: 'power4.inOut' })
     tl.set(root.current, { display: 'none' })
 
     return () => tl.kill()

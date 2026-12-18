@@ -87,7 +87,7 @@ export default function About() {
         <aside className="about__side">
           <Reveal y={70}>
             <TiltCard className="about__portrait" max={5}>
-              <img src={asset('portrait.png')} alt="Portrait of Sovan Pradhan" />
+              <img src={asset('portrait.webp')} alt="Portrait of Sovan Pradhan" />
               <span className="about__portrait-frame" aria-hidden="true" />
               <span className="about__portrait-caption">Sovan Pradhan · Kolkata, IN</span>
             </TiltCard>

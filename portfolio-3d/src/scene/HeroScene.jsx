@@ -1,11 +1,11 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 import SceneCanvas from './SceneCanvas'
-import ShaderBlob from './ShaderBlob'
+import TechCore from './TechCore'
 import PointsField from './PointsField'
 import GradientPlane from './GradientPlane'
+import FloatGroup from './FloatGroup'
 
 function Rings() {
   const group = useRef()
@@ -19,11 +19,11 @@ function Rings() {
   return (
     <group ref={group}>
       <mesh rotation={[Math.PI / 2.3, 0.2, 0]}>
-        <torusGeometry args={[2.7, 0.005, 6, 220]} />
+        <torusGeometry args={[2.9, 0.005, 6, 220]} />
         <meshBasicMaterial color="#7b5cff" transparent opacity={0.45} toneMapped={false} />
       </mesh>
       <mesh rotation={[Math.PI / 1.8, -0.4, 0.5]}>
-        <torusGeometry args={[3.3, 0.004, 6, 220]} />
+        <torusGeometry args={[3.5, 0.004, 6, 220]} />
         <meshBasicMaterial color="#22e6ff" transparent opacity={0.3} toneMapped={false} />
       </mesh>
     </group>
@@ -51,11 +51,11 @@ export default function HeroScene() {
       <Rig>
         <GradientPlane position={[0, 0, -4.5]} scale={[18, 11]} intensity={1} />
 
-        <ShaderBlob
-          position={isMobile ? [0, 0.35, 0] : [1.75, 0.1, 0]}
-          radius={isMobile ? 1.15 : 1.55}
-          detail={isMobile ? 24 : 48}
-          amplitude={isMobile ? 0.24 : 0.3}
+        <TechCore
+          position={isMobile ? [0, 0.35, 0] : [2.3, 0.2, 0]}
+          radius={isMobile ? 1.08 : 1.5}
+          count={isMobile ? 70 : 130}
+          threshold={0.62}
         />
 
         <PointsField
@@ -67,19 +67,19 @@ export default function HeroScene() {
 
         <Rings />
 
-        <Float speed={1.6} rotationIntensity={0.8} floatIntensity={1.2}>
+        <FloatGroup speed={1.6} rotationIntensity={0.8} floatIntensity={1.2}>
           <mesh position={isMobile ? [-1.5, 1.9, 0] : [-2.9, 1.7, 0.5]} rotation={[0.4, 0.6, 0]}>
             <icosahedronGeometry args={[0.5, 0]} />
             <meshBasicMaterial color="#22e6ff" wireframe transparent opacity={0.2} toneMapped={false} />
           </mesh>
-        </Float>
+        </FloatGroup>
 
-        <Float speed={1.1} rotationIntensity={1} floatIntensity={0.8}>
-          <mesh position={isMobile ? [1.7, -1.9, 0.2] : [3.4, -1.6, 0.8]} rotation={[0.9, 0.2, 0.4]}>
+        <FloatGroup speed={1.1} rotationIntensity={1} floatIntensity={0.8}>
+          <mesh position={isMobile ? [1.7, -1.9, 0.2] : [3.5, -1.7, 0.8]} rotation={[0.9, 0.2, 0.4]}>
             <octahedronGeometry args={[0.34, 0]} />
             <meshBasicMaterial color="#ff3ec8" wireframe transparent opacity={0.25} toneMapped={false} />
           </mesh>
-        </Float>
+        </FloatGroup>
       </Rig>
     </SceneCanvas>
   )

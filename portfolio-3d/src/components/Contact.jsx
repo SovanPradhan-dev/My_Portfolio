@@ -1,11 +1,15 @@
+import { lazy, Suspense } from 'react'
 import Magnetic from './Magnetic'
-import ContactScene from '../scene/ContactScene'
 import { profile } from '../data/portfolio'
+
+const ContactScene = lazy(() => import('../scene/ContactScene'))
 
 export default function Contact({ onNavigate }) {
   return (
     <section className="contact" id="contact">
-      <ContactScene />
+      <Suspense fallback={null}>
+        <ContactScene />
+      </Suspense>
 
       <div className="contact__inner">
         <p className="contact__eyebrow">(05) Contact</p>
@@ -20,13 +24,13 @@ export default function Contact({ onNavigate }) {
         </p>
 
         <Magnetic className="contact__magnetic" strength={0.2}>
-          <a className="contact__email" href={`mailto:${profile.email}`}>
+          <a className="contact__email glass" href={`mailto:${profile.email}`}>
             {profile.email}
             <span aria-hidden="true">→</span>
           </a>
         </Magnetic>
 
-        <div className="contact__grid">
+        <div className="contact__grid glass">
           <a href={profile.github} target="_blank" rel="noreferrer">
             <span className="contact__grid-label">GitHub</span>
             <span className="contact__grid-value">@SovanPradhan-dev</span>

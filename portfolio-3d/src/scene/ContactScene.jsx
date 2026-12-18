@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import SceneCanvas from './SceneCanvas'
-import ShaderBlob from './ShaderBlob'
+import TechCore from './TechCore'
 import PointsField from './PointsField'
 
 function OrbitRing() {
@@ -35,15 +35,13 @@ export default function ContactScene() {
         spin={0.012}
       />
 
-      <ShaderBlob
-        radius={isMobile ? 0.8 : 1.1}
-        detail={isMobile ? 16 : 28}
-        amplitude={0.2}
-        speed={0.18}
-        spin={-0.05}
-        colorA="#0a1030"
-        colorB="#ff3ec8"
-        colorC="#22e6ff"
+      <TechCore
+        radius={isMobile ? 0.85 : 1.15}
+        count={isMobile ? 55 : 90}
+        threshold={0.66}
+        spin={-0.06}
+        nodeColor="#ff3ec8"
+        ringColor="#22e6ff"
       />
 
       <OrbitRing />

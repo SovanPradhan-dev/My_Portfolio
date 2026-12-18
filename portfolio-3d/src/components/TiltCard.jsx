@@ -19,8 +19,8 @@ export default function TiltCard({ children, className = '', max = 7, style }) {
       const py = (event.clientY - rect.top) / rect.height
       rotateY((px - 0.5) * max * 2)
       rotateX(-(py - 0.5) * max * 2)
-      el.style.setProperty('--mx', `${px * 100}%`)
-      el.style.setProperty('--my', `${py * 100}%`)
+      el.style.setProperty('--gx', `${px * 100}%`)
+      el.style.setProperty('--gy', `${py * 100}%`)
     }
     const leave = () => {
       rotateX(0)

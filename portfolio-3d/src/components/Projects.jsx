@@ -1,13 +1,17 @@
+import { lazy, Suspense } from 'react'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import TiltCard from './TiltCard'
-import ProjectsScene from '../scene/ProjectsScene'
 import { moreRepos, personalProjects, profile } from '../data/portfolio'
+
+const ProjectsScene = lazy(() => import('../scene/ProjectsScene'))
 
 export default function Projects() {
   return (
     <section className="section projects" id="projects">
-      <ProjectsScene />
+      <Suspense fallback={null}>
+        <ProjectsScene />
+      </Suspense>
 
       <div className="projects__inner">
         <SectionHeading

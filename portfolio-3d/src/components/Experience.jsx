@@ -49,6 +49,7 @@ export default function Experience() {
         <span className="experience__line" ref={line} aria-hidden="true" />
 
         <Reveal className="experience__head glass">
+          <span className="experience__dot" aria-hidden="true" />
           <div className="experience__head-top">
             <div>
               <h3>{experience.role}</h3>

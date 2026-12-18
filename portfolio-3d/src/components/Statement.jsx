@@ -55,7 +55,7 @@ export default function Statement() {
   }, [])
 
   return (
-    <section className="statement" ref={section}>
+    <section className="statement" id="statement" ref={section}>
       <div className="statement__pin" ref={pinned}>
         <span className="statement__label">(The short version)</span>
         <p className="statement__text">

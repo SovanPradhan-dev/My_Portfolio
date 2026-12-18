@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { Float } from '@react-three/drei'
 import SceneCanvas from './SceneCanvas'
-import ShaderBlob from './ShaderBlob'
+import TechCore from './TechCore'
 import PointsField from './PointsField'
 import GradientPlane from './GradientPlane'
+import FloatGroup from './FloatGroup'
 
 export default function ProjectsScene() {
   const isMobile = useMemo(() => window.innerWidth < 768, [])
@@ -19,33 +19,29 @@ export default function ProjectsScene() {
         colorC="#ff2fd0"
       />
 
-      <Float speed={1.4} rotationIntensity={0.9} floatIntensity={1}>
-        <ShaderBlob
+      <FloatGroup speed={1.4} rotationIntensity={0.9} floatIntensity={1}>
+        <TechCore
           position={isMobile ? [-2, 1.6, -1] : [-3.4, 1.5, -0.5]}
-          radius={0.85}
-          detail={isMobile ? 16 : 32}
-          amplitude={0.13}
-          speed={0.35}
-          colorA="#120a3d"
-          colorB="#7b5cff"
-          colorC="#22e6ff"
-        >
-          <torusKnotGeometry args={[0.62, 0.2, 160, 20]} />
-        </ShaderBlob>
-      </Float>
-
-      <Float speed={1.1} rotationIntensity={0.6} floatIntensity={0.9}>
-        <ShaderBlob
-          position={isMobile ? [2.2, -1.7, 0] : [3.3, -1.2, 0]}
-          radius={0.45}
-          detail={20}
-          amplitude={0.08}
-          speed={0.3}
-          colorA="#2a0830"
-          colorB="#ff3ec8"
-          colorC="#22e6ff"
+          radius={0.95}
+          count={isMobile ? 50 : 80}
+          threshold={0.7}
+          spin={0.09}
+          nodeColor="#ff3ec8"
+          ringColor="#22e6ff"
         />
-      </Float>
+      </FloatGroup>
+
+      <FloatGroup speed={1.1} rotationIntensity={0.6} floatIntensity={0.9}>
+        <TechCore
+          position={isMobile ? [2.2, -1.7, 0] : [3.4, -1.3, 0]}
+          radius={0.5}
+          count={40}
+          threshold={0.8}
+          spin={-0.12}
+          nodeColor="#7b5cff"
+          ringColor="#ff3ec8"
+        />
+      </FloatGroup>
 
       <PointsField
         count={isMobile ? 160 : 320}
