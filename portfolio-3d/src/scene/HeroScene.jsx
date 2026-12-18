@@ -26,8 +26,8 @@ export default function HeroScene() {
         <GridBackdrop position={[0, 0, -4.5]} scale={[18, 11]} opacity={0.55} />
 
         <CodeWindow
-          position={isMobile ? [0, 0.35, 0] : [2.15, 0.2, 0]}
-          scale={isMobile ? 0.72 : 1}
+          position={isMobile ? [0, 1.3, 0] : [2.15, 0.2, 0]}
+          scale={isMobile ? 0.58 : 1}
         />
       </Rig>
     </SceneCanvas>

@@ -94,13 +94,13 @@ export default function CodeWindow(props) {
         <meshBasicMaterial
           color={palette.panel}
           transparent
-          opacity={theme === 'dark' ? 0.55 : 0.65}
+          opacity={theme === 'dark' ? 0.75 : 0.65}
           toneMapped={false}
         />
       </mesh>
 
       <lineSegments geometry={edgeGeometry}>
-        <lineBasicMaterial color={palette.edge} transparent opacity={0.7} />
+        <lineBasicMaterial color={palette.edge} transparent opacity={0.9} />
       </lineSegments>
 
       {/* title bar dots */}

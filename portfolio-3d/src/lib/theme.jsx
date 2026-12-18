@@ -8,7 +8,7 @@ export const useTheme = () => useContext(ThemeContext).theme
 /** Colors for the WebGL scenes, per theme. */
 export const scenePalette = {
   light: {
-    grid: '#7d95b3',
+    grid: '#8fa6c0',
     panel: '#ffffff',
     edge: '#4a6484',
     codeA: '#007aff',

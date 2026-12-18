@@ -1,14 +1,11 @@
 import { lazy, Suspense } from 'react'
-import LiquidGlass from 'liquid-glass-react'
 import Magnetic from './Magnetic'
+import GlassButton from './GlassButton'
 import { profile } from '../data/portfolio'
-import { useThemeState } from '../lib/theme'
 
 const ContactScene = lazy(() => import('../scene/ContactScene'))
 
 export default function Contact({ onNavigate }) {
-  const { theme } = useThemeState()
-
   return (
     <section className="contact" id="contact">
       <Suspense fallback={null}>
@@ -28,23 +25,10 @@ export default function Contact({ onNavigate }) {
         </p>
 
         <Magnetic className="contact__magnetic" strength={0.2}>
-          <a className="contact__email-link" href={`mailto:${profile.email}`}>
-            <LiquidGlass
-              displacementScale={64}
-              blurAmount={0.08}
-              saturation={170}
-              aberrationIntensity={2}
-              elasticity={0.2}
-              cornerRadius={999}
-              padding="18px 34px"
-              overLight={theme === 'light'}
-            >
-              <span className="contact__email-text">
-                {profile.email}
-                <span aria-hidden="true">→</span>
-              </span>
-            </LiquidGlass>
-          </a>
+          <GlassButton as="a" className="contact__email-btn" href={`mailto:${profile.email}`}>
+            {profile.email}
+            <span aria-hidden="true">→</span>
+          </GlassButton>
         </Magnetic>
 
         <div className="contact__grid glass">

@@ -13,7 +13,7 @@ export default function GridBackdrop({ scale = [16, 9], opacity = 0.55, color, .
   const smooth = useRef({ x: 0, y: 0 })
 
   // the grid reads much heavier on a light page - scale it back there
-  const finalOpacity = opacity * (theme === 'dark' ? 1 : 0.5)
+  const finalOpacity = opacity * (theme === 'dark' ? 1 : 0.32)
 
   const uniforms = useMemo(
     () => ({

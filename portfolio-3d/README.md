@@ -7,19 +7,21 @@ Content is sourced from `Sovan_Pradhan_Resume_v7` and [github.com/SovanPradhan-d
 
 ## Highlights
 
-- **3D & WebGL** - procedural "digital core" network spheres, particle fields and a
-  fluid-distortion gradient plane, all rendered with React Three Fiber.
-- **Custom GLSL** - simplex-noise driven fluid distortion, flowing gradient and
-  pointer ripples (`src/shaders`).
+- **3D & WebGL** - procedural, tech-flavoured objects rendered with React Three Fiber:
+  a floating code editor with a live typing animation and CPU chips with pins,
+  dies and circuit traces. No models or textures.
+- **Custom GLSL** - a living circuit-grid backdrop: simplex-noise warped lines,
+  pulsing cells, a scan sweep and a pointer lens that bends the grid around the
+  cursor (`src/shaders`).
 - **Scroll choreography** - a pinned statement section, scrubbed timelines, count-up
   stats and staggered reveals, all driven by GSAP ScrollTrigger.
 - **Smooth scrolling** - Lenis inertia scrolling wired into the GSAP ticker so pins
   and scrubs stay perfectly in sync.
-- **Liquid glass UI** - layered blur/saturation, prismatic rims, specular edge
-  highlights and a pointer-tracked sheen that bends the light across every surface.
-  Ships in a light iOS-inspired theme with a dark theme toggle (`data-theme`).
+- **Liquid glass UI** - layered blur/saturation, prismatic rims, edge-lens highlights
+  and a pointer-tracked sheen across cards and buttons. Ships in a light
+  iOS-inspired theme with a dark theme toggle (`data-theme`).
 - **Performance** - offscreen WebGL canvases pause via IntersectionObserver, geometry
-  detail adapts to mobile, shader materials use minimal draw calls.
+  detail adapts to mobile and each scene is a handful of draw calls.
 
 ## Run it
 
