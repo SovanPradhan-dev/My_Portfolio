@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 /** Card that tilts in 3D toward the pointer, with a light glare that follows it. */
-export default function TiltCard({ children, className = '', max = 7 }) {
+export default function TiltCard({ children, className = '', max = 7, style }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function TiltCard({ children, className = '', max = 7 }) {
   }, [max])
 
   return (
-    <div ref={ref} className={`tilt ${className}`}>
+    <div ref={ref} className={`tilt ${className}`} style={style}>
       {children}
     </div>
   )
